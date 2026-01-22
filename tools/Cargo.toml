@@ -9,8 +9,8 @@ publish = false
 [dependencies]
 anyhow = { version = "1.0" }
 image = { version = "0.24",  default-features = false, features = ["png"] }
-num-iter = { version = "0.1.42" }
-embedded-graphics = "0.8.0"
+num-iter = { version = "0.1.45" }
+embedded-graphics = "0.8.1"
 embedded-graphics-simulator = { version = "0.5.0" }
 pico-args = { version = "0.5.0" }
 profont = { path = "../font" }
