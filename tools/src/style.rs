@@ -30,7 +30,7 @@ pub fn parse_args(args: Vec<OsString>) -> Result<(StyleArgs, Vec<OsString>), pic
     ))
 }
 
-pub fn builder(args: &StyleArgs) -> MonoTextStyleBuilder<Rgb888> {
+pub fn builder(args: &StyleArgs) -> MonoTextStyleBuilder<'_, Rgb888> {
     let mut style = MonoTextStyleBuilder::new().text_color(Rgb888::WHITE);
 
     if args.strikethrough {
@@ -43,7 +43,7 @@ pub fn builder(args: &StyleArgs) -> MonoTextStyleBuilder<Rgb888> {
     style
 }
 
-pub fn binary_builder(args: &StyleArgs) -> MonoTextStyleBuilder<BinaryColor> {
+pub fn binary_builder(args: &StyleArgs) -> MonoTextStyleBuilder<'_, BinaryColor> {
     let mut style = MonoTextStyleBuilder::new().text_color(BinaryColor::On);
 
     if args.strikethrough {

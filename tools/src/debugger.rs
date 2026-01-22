@@ -50,6 +50,7 @@ pub fn main(args: Vec<OsString>) -> Result<(), anyhow::Error> {
     for (font, size) in sizes.iter() {
         let character_style = character_style.font(font).build();
 
+        #[allow(clippy::invisible_characters)]
         let test_text  = format!("ProFont {} jpyJPY {} HiMw!\n¡¢£¤¥¦§¨©ª«¬­®¯°±²³´µ¶·¸¹º»¼½¾¿\nÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞ\nßàáâãäåæçèéêëìíîïðñòóôõö÷øùúûüýþÿ\u{ffff}", size, font.character_size);
 
         // Draw the font baseline behind the first line of text

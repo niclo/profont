@@ -72,12 +72,8 @@ pub fn main(args: Vec<OsString>) -> Result<(), anyhow::Error> {
     font.set_embedded_image_filter(GlyphTableFlags::EBDT);
 
     // Print latin 1 characters
-    let basic = (' ' as u32..='~' as u32)
-        .into_iter()
-        .map(|c| char::from_u32(c).unwrap());
-    let extended = ('\u{00A0}' as u32..='ÿ' as u32)
-        .into_iter()
-        .map(|c| char::from_u32(c).unwrap());
+    let basic = (' ' as u32..='~' as u32).map(|c| char::from_u32(c).unwrap());
+    let extended = ('\u{00A0}' as u32..='ÿ' as u32).map(|c| char::from_u32(c).unwrap());
     let all_chars = basic.chain(extended).collect::<Vec<_>>(); // TODO: Do we really need to collect these?
 
     let strike = bitmap_infos
@@ -182,7 +178,7 @@ fn add_to_sprite_sheet(
         return Ok(());
     }
 
-    let expanded = expand_bits(u32::from(width), &bitmap.data);
+    let expanded = expand_bits(width, &bitmap.data);
     let glyph_buffer = GrayImage::from_raw(width, height, expanded).unwrap();
     // println!("loaded image for '{}'", ch);
 
@@ -215,11 +211,11 @@ fn expand_bits(row_size: u32, buf: &[u8]) -> Vec<u8> {
     // Note: this conversion assumes that the scanlines begin on byte boundaries
     let mask = (1u8 << bit_depth as usize) - 1;
     let scaling_factor = 255 / ((1 << bit_depth as usize) - 1);
-    let bit_width = row_size * u32::from(bit_depth);
-    let skip = if bit_width % 8 == 0 {
+    let bit_width = row_size * bit_depth;
+    let skip = if bit_width.is_multiple_of(8) {
         0
     } else {
-        (8 - bit_width % 8) / u32::from(bit_depth)
+        (8 - bit_width % 8) / bit_depth
     };
     let row_len = row_size + skip;
     let mut p = Vec::new();
