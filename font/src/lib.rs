@@ -155,3 +155,20 @@ pub const PROFONT_24_POINT: MonoFont = MonoFont {
     strikethrough: DecorationDimensions::new(16, 2),
     glyph_mapping: &GLYPH_MAPPING,
 };
+
+/// The 36 point size with a character size of 24x44 pixels.
+///
+/// NOTE: This font size is just the 18 point font size integer scaled by a multiplier of 2.
+pub const PROFONT_36_POINT: MonoFont = MonoFont {
+    image: ImageRaw::new(
+        include_bytes!("../data/ProFont36Point.raw"),
+        CHARS_PER_ROW * 24,
+    ),
+
+    character_size: Size::new(24, 44),
+    character_spacing: 0,
+    baseline: 34,
+    underline: DecorationDimensions::new(38, 4),
+    strikethrough: DecorationDimensions::new(24, 4),
+    glyph_mapping: &GLYPH_MAPPING,
+};

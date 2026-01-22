@@ -42,6 +42,10 @@ ProFont is available in 7 sizes:
 
 ![24 Point ProFont](https://raw.githubusercontent.com/wezm/profont/master/tools/data/ProFont24Point.png)
 
+### 36 Point
+
+![36 Point ProFont](https://raw.githubusercontent.com/niclo/profont/feat/add-font-point36/tools/data/ProFont36Point.png)
+
 ## Examples
 
 There are some examples that use the `embedded-graphics` simulator. Run these as follows:
