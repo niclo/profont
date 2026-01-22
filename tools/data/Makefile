@@ -11,7 +11,7 @@ all: ${RAW}
 .SUFFIXES: .png .raw
 
 .png.raw:
-	convert ${.IMPSRC} -depth 1 gray:../../font/data/${.TARGET}
+	magick ${.IMPSRC} -depth 1 gray:../../font/data/${.TARGET}
 
 pngs:
 	cargo build
